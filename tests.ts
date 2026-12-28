@@ -148,6 +148,30 @@ test(parseArgs('--content "<a href="/">Home</a>"'), {
   content: '<a href="/">Home</a>',
 });
 
+test(
+  parseArgs(`--author "O'Reilly Press" --debug`),
+  parseArgs(["--author", "O'Reilly Press", "--debug"]),
+);
+
+test(
+  parseArgs(`--size='5" screen' -q`),
+  parseArgs(["--size", '5" screen', "-q"]),
+);
+
+test(parseArgs(`--data={"name":"O'Reilly Press"} --debug`), {
+  data: { name: "O'Reilly Press" },
+  debug: true,
+});
+
+test(
+  parseArgs(String.raw`--text "one \" two" --path "a b\\" -q`),
+  parseArgs(["--text", String.raw`one \" two`, "--path", "a b\\\\", "-q"]),
+);
+
+test(parseArgs('--text "unfinished --debug'), {
+  text: '"unfinished --debug',
+});
+
 test(parseArgs('-d \'{"data":{"id":3,"tags":["test","random"]}}\' --debug'), {
   d: {
     data: {
