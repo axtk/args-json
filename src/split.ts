@@ -2,23 +2,24 @@ export function split(x: string): string[] {
   let words: string[] = [],
     word = "";
 
-  let hasOpenSingleQuote = false;
-  let hasOpenDoubleQuote = false;
+  let quote = "";
+  let escaped = false;
 
   for (let i = 0; i < x.length; i++) {
     let c = x[i];
 
-    if (/^\s/.test(c) && !hasOpenSingleQuote && !hasOpenDoubleQuote) {
+    if (!escaped && (c === "'" || c === '"')) {
+      if (!quote) quote = c;
+      else if (c === quote) quote = "";
+    }
+
+    escaped = c === "\\" && !escaped;
+
+    if (/^\s/.test(c) && !quote) {
       if (word) words.push(word);
       word = "";
       continue;
     }
-
-    if (c === "'" && x[i - 1] !== "\\")
-      hasOpenSingleQuote = !hasOpenSingleQuote;
-
-    if (c === '"' && x[i - 1] !== "\\")
-      hasOpenDoubleQuote = !hasOpenDoubleQuote;
 
     word += c;
   }
