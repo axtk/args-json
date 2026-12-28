@@ -12,11 +12,11 @@ Contents: [parseArgs](#parseargs) · [Args](#args) · [isOn / isOff / isExplicit
 import { parseArgs } from "args-json";
 
 const args = parseArgs(
-  "--config=./config.json -v 1.0.0 -d \"lorem ipsum\" -i -n=0 --test-value abc --debug",
+  '--config=./config.json -v 1.0.0 -d "lorem ipsum" -i -n=0 --test-value abc --debug',
   {
     v: "version",
     d: "description",
-  }
+  },
 );
 // args = {
 //   config: "./config.json",
@@ -29,7 +29,7 @@ const args = parseArgs(
 // };
 ```
 
-Note that keys and values can be separated from each other either with a space or an equals sign, and the value can be either quoted or not. These variants are equivalent. Also, keys are converted to *camelCase* (like `--test-value` &rarr; `testValue` in the example above).
+Note that keys and values can be separated from each other either with a space or an equals sign, and the value can be either quoted or not. These variants are equivalent. Also, keys are converted to _camelCase_ (like `--test-value` &rarr; `testValue` in the example above).
 
 The second parameter is optional. It is a way to rename argument keys in the output. In the example above, `-d` and `-v` in the input string are renamed to `description` and `version` in the output object.
 
@@ -45,7 +45,7 @@ if (args.debug) console.log(args.config);
 The first line is also equivalent to:
 
 ```js
-const args = parseArgs("--config \"./configs/default.json\" --debug");
+const args = parseArgs('--config "./configs/default.json" --debug');
 ```
 
 or
@@ -57,7 +57,7 @@ const args = parseArgs("--config=./configs/default.json --debug");
 or
 
 ```js
-const args = parseArgs("--config=\"./configs/default.json\" --debug");
+const args = parseArgs('--config="./configs/default.json" --debug');
 ```
 
 ### String array input
@@ -101,7 +101,7 @@ As specified with the second parameter of `parseArgs()`, `-c` is mapped to `conf
 Values are `JSON.parse`d if they are parsable.
 
 ```js
-const args = parseArgs("-d \"{\"x\":10}\" -i 0 -n=3 -c ./config.json");
+const args = parseArgs('-d "{"x":10}" -i 0 -n=3 -c ./config.json');
 // { d: { x: 10 }, i: 0, n: 3, c: "./config.json" }
 ```
 
@@ -138,10 +138,10 @@ import { Args } from "args-json";
 
 const args = new Args(["--key", "value", "--paths", "./x", "./y"]);
 
-args.hasKey("--key") // true
-args.hasKey("--arg") // false
-args.getValue("--key") // "value"
-args.getValues("--paths") // ["./x", "./y"]
+args.hasKey("--key"); // true
+args.hasKey("--arg"); // false
+args.getValue("--key"); // "value"
+args.getValues("--paths"); // ["./x", "./y"]
 ```
 
 Without an argument array, `new Args()` is equivalent to `new Args(process.argv)` (or `new Args([])` if the `process` object is unavailable in the current environment). An `Args` object initialized without arguments can also be directly imported with `import { args } from "args-json";`.
@@ -154,26 +154,26 @@ Use `isOn(x)` and `isOff(x)` to check whether a parameter value is `true`, `1`, 
 import { parseArgs, isOn, isOff } from "args-json";
 
 // isOn
-isOn(parseArgs("--debug").debug) // true
-isOn(parseArgs("--debug=1").debug) // true
-isOn(parseArgs("--debug=on").debug) // true
+isOn(parseArgs("--debug").debug); // true
+isOn(parseArgs("--debug=1").debug); // true
+isOn(parseArgs("--debug=on").debug); // true
 
-isOn(parseArgs("").debug) // false
-isOn(parseArgs("--debug=0").debug) // false
-isOn(parseArgs("--debug=off").debug) // false
+isOn(parseArgs("").debug); // false
+isOn(parseArgs("--debug=0").debug); // false
+isOn(parseArgs("--debug=off").debug); // false
 
-new Args(["--debug"]).isOn("--debug") // true
-new Args(["--debug", "1"]).isOn("--debug") // true
-new Args(["--debug", "on"]).isOn("--debug") // true
+new Args(["--debug"]).isOn("--debug"); // true
+new Args(["--debug", "1"]).isOn("--debug"); // true
+new Args(["--debug", "on"]).isOn("--debug"); // true
 
 // isOff
-isOff(parseArgs("").debug) // true
-isOff(parseArgs("--debug=0").debug) // true
-isOff(parseArgs("--debug=off").debug) // true
+isOff(parseArgs("").debug); // true
+isOff(parseArgs("--debug=0").debug); // true
+isOff(parseArgs("--debug=off").debug); // true
 
-new Args([""]).isOff("--debug") // true
-new Args(["--debug", "0"]).isOff("--debug") // true
-new Args(["--debug", "off"]).isOff("--debug") // true
+new Args([""]).isOff("--debug"); // true
+new Args(["--debug", "0"]).isOff("--debug"); // true
+new Args(["--debug", "off"]).isOff("--debug"); // true
 ```
 
 Note the difference between `isOff(x)` and `isExplicitlyOff(x)`: `isExplicitlyOff(x)` results in `true` if `x` is present and it's explicitly a turn-off value, while `isOff(x)` returns `true` if `x` is omitted, too.
@@ -181,13 +181,13 @@ Note the difference between `isOff(x)` and `isExplicitlyOff(x)`: `isExplicitlyOf
 ```js
 import { parseArgs, isOff, isExplicitlyOff } from "args-json";
 
-isOff(parseArgs("--debug=off").debug) // true
-isOff(parseArgs("--debug=0").debug) // true
-isOff(parseArgs("").debug) // true
+isOff(parseArgs("--debug=off").debug); // true
+isOff(parseArgs("--debug=0").debug); // true
+isOff(parseArgs("").debug); // true
 
-isExplicitlyOff(parseArgs("--debug=off").debug) // true
-isExplicitlyOff(parseArgs("--debug=0").debug) // true
-isExplicitlyOff(parseArgs("").debug) // false
+isExplicitlyOff(parseArgs("--debug=off").debug); // true
+isExplicitlyOff(parseArgs("--debug=0").debug); // true
+isExplicitlyOff(parseArgs("").debug); // false
 ```
 
 Use the utility types `On` and `Off` (or `ExplicitlyOff`) to define a switch parameter type:

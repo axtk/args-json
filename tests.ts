@@ -149,29 +149,23 @@ test(parseArgs('--content "<a href="/">Home</a>"'), {
 });
 
 // Mixed quotes
-test(
-  parseArgs(`--author "O'Reilly Press" --debug`), {
-    author: "O'Reilly Press",
-    debug: true,
-  },
-);
-test(
-  parseArgs(`--size='5" screen' -q`), {
-    size: '5" screen',
-    q: true,
-  },
-);
+test(parseArgs(`--author "O'Reilly Press" --debug`), {
+  author: "O'Reilly Press",
+  debug: true,
+});
+test(parseArgs(`--size='5" screen' -q`), {
+  size: '5" screen',
+  q: true,
+});
 test(parseArgs(`--data={"name":"O'Reilly Press"} --debug`), {
   data: { name: "O'Reilly Press" },
   debug: true,
 });
-test(
-  parseArgs(String.raw`--text "one \" two" --path "a b\\" -q`), {
-    text: String.raw`one \" two`,
-    path: "a b\\\\",
-    q: true,
-  },
-);
+test(parseArgs(String.raw`--text "one \" two" --path "a b\\" -q`), {
+  text: String.raw`one \" two`,
+  path: "a b\\\\",
+  q: true,
+});
 test(parseArgs('--text "unfinished --debug'), {
   text: '"unfinished --debug',
 });
